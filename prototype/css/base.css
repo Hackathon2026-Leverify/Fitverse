@@ -134,3 +134,5 @@ input[type=range]::-moz-range-thumb{width:14px;height:34px;border:0;border-radiu
   .narrow{max-width:760px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Netlify's free plan adds a badge over the bottom right corner. On phones, lift the menu clear of it. */
+@media (max-width:999px){:root:has(#nl-badge-frame){--sab:calc(env(safe-area-inset-bottom,0px) + 64px)}}
