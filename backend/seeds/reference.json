@@ -1,0 +1,89 @@
+{
+ "note": "Real reference data. Food values: USDA FoodData Central (FNDDS), per 100 g.",
+ "countries": [
+  { "code": "PK", "name": "Pakistan", "currency": "PKR", "phonePrefix": "+92", "units": "metric", "active": true},
+  { "code": "AE", "name": "United Arab Emirates", "currency": "AED", "phonePrefix": "+971", "units": "metric", "active": false},
+  { "code": "GB", "name": "United Kingdom", "currency": "GBP", "phonePrefix": "+44", "units": "metric", "active": false},
+  { "code": "US", "name": "United States", "currency": "USD", "phonePrefix": "+1", "units": "imperial", "active": false}
+ ],
+ "cities": [
+  { "id": "lahore", "country": "PK", "name": "Lahore", "timezone": "Asia/Karachi", "lng": 74.34, "lat": 31.51, "radiusM": 25000},
+  { "id": "karachi", "country": "PK", "name": "Karachi", "timezone": "Asia/Karachi", "lng": 67.03, "lat": 24.88, "radiusM": 35000},
+  { "id": "islamabad", "country": "PK", "name": "Islamabad", "timezone": "Asia/Karachi", "lng": 73.06, "lat": 33.69, "radiusM": 25000}
+ ],
+ "equipment": [
+  { "code": "barbells", "name": "Barbells"},
+  { "code": "dumbbells", "name": "Dumbbells"},
+  { "code": "squat_racks", "name": "Squat racks"},
+  { "code": "machines", "name": "Machines"},
+  { "code": "cables", "name": "Cables"},
+  { "code": "cardio_deck", "name": "Cardio deck"},
+  { "code": "kettlebells", "name": "Kettlebells"},
+  { "code": "turf", "name": "Turf"}
+ ],
+ "facilities": [
+  { "code": "parking", "name": "Parking"},
+  { "code": "showers", "name": "Showers"},
+  { "code": "lockers", "name": "Lockers"},
+  { "code": "sauna", "name": "Sauna"},
+  { "code": "pool", "name": "Pool"},
+  { "code": "prayer_area", "name": "Prayer area"},
+  { "code": "cafe", "name": "Café"},
+  { "code": "ac", "name": "Air conditioning"}
+ ],
+ "exercises": [
+  { "id": "bench", "name": "Bench press", "category": "Chest", "muscles": "Chest, triceps, front delts", "loadKind": "bar", "level": "intermediate", "instructions": [ "Eyes under the bar, shoulder blades pinched.", "Lower to mid chest with forearms vertical.", "Drive your feet and press back towards the rack." ]},
+  { "id": "incline", "name": "Incline dumbbell press", "category": "Chest", "muscles": "Upper chest, shoulders", "loadKind": "db", "level": "beginner", "instructions": [ "Set the bench to about 30 degrees.", "Lower until the bells are level with your chest.", "Press up without clashing them together." ]},
+  { "id": "pushup", "name": "Push-up", "category": "Chest", "muscles": "Chest, triceps, core", "loadKind": "body", "level": "beginner", "instructions": [ "Hands just wider than your shoulders.", "Keep one straight line from head to heel.", "Chest to a fist above the floor, then push." ]},
+  { "id": "deadlift", "name": "Deadlift", "category": "Back", "muscles": "Hamstrings, glutes, back", "loadKind": "bar", "level": "advanced", "instructions": [ "Bar over mid-foot, shins close.", "Take the slack out before you pull.", "Push the floor away and stand tall." ]},
+  { "id": "row", "name": "Barbell row", "category": "Back", "muscles": "Lats, mid back", "loadKind": "bar", "level": "intermediate", "instructions": [ "Hinge until your torso is near 45 degrees.", "Pull the bar to your lower ribs.", "Lower it under control." ]},
+  { "id": "pulldown", "name": "Lat pulldown", "category": "Back", "muscles": "Lats, biceps", "loadKind": "stack", "level": "beginner", "instructions": [ "Lock your thighs under the pad.", "Pull elbows down to your pockets.", "Let the bar rise until your arms are long." ]},
+  { "id": "pullup", "name": "Pull-up", "category": "Back", "muscles": "Lats, biceps, grip", "loadKind": "body", "level": "advanced", "instructions": [ "Start from a dead hang.", "Drive elbows down, chest to the bar.", "Lower for two counts." ]},
+  { "id": "ohp", "name": "Overhead press", "category": "Shoulders", "muscles": "Shoulders, triceps", "loadKind": "bar", "level": "intermediate", "instructions": [ "Squeeze glutes and ribs down.", "Press around your face, then under the bar.", "Finish with the bar over mid-foot." ]},
+  { "id": "lateral", "name": "Lateral raise", "category": "Shoulders", "muscles": "Side delts", "loadKind": "db", "level": "beginner", "instructions": [ "Soft elbows, slight lean forward.", "Lead with the elbows to shoulder height.", "Lower slower than you lifted." ]},
+  { "id": "curl", "name": "Dumbbell curl", "category": "Biceps", "muscles": "Biceps, forearms", "loadKind": "db", "level": "beginner", "instructions": [ "Elbows stay by your ribs.", "Turn palms up as you lift.", "Full stretch at the bottom." ]},
+  { "id": "hammer", "name": "Hammer curl", "category": "Biceps", "muscles": "Brachialis, forearms", "loadKind": "db", "level": "beginner", "instructions": [ "Thumbs up the whole way.", "No swing from the hips.", "Pause at the top." ]},
+  { "id": "pushdown", "name": "Cable pushdown", "category": "Triceps", "muscles": "Triceps", "loadKind": "stack", "level": "beginner", "instructions": [ "Pin your elbows to your sides.", "Push down until arms are straight.", "Return to 90 degrees, no higher." ]},
+  { "id": "dip", "name": "Dip", "category": "Triceps", "muscles": "Triceps, lower chest", "loadKind": "body", "level": "intermediate", "instructions": [ "Shoulders down, slight forward lean.", "Lower until upper arms are level.", "Press to straight arms." ]},
+  { "id": "squat", "name": "Back squat", "category": "Legs", "muscles": "Quads, glutes, core", "loadKind": "bar", "level": "intermediate", "instructions": [ "Brace before you unrack.", "Sit between your hips, knees over toes.", "Drive up through the whole foot." ]},
+  { "id": "legpress", "name": "Leg press", "category": "Legs", "muscles": "Quads, glutes", "loadKind": "stack", "level": "beginner", "instructions": [ "Feet hip width, mid platform.", "Lower until your hips want to roll, then stop.", "Press without locking hard." ]},
+  { "id": "rdl", "name": "Romanian deadlift", "category": "Legs", "muscles": "Hamstrings, glutes", "loadKind": "bar", "level": "intermediate", "instructions": [ "Soft knees, hips travel back.", "Bar stays against your thighs.", "Stop when your back wants to round." ]},
+  { "id": "lunge", "name": "Walking lunge", "category": "Legs", "muscles": "Quads, glutes", "loadKind": "db", "level": "beginner", "instructions": [ "Long step, tall chest.", "Back knee kisses the floor.", "Push through the front heel." ]},
+  { "id": "plank", "name": "Plank", "category": "Abs", "muscles": "Core", "loadKind": "time", "level": "beginner", "instructions": [ "Elbows under shoulders.", "Tuck your ribs and squeeze glutes.", "Stop when your hips drop." ]},
+  { "id": "legraise", "name": "Hanging leg raise", "category": "Abs", "muscles": "Lower abs, grip", "loadKind": "body", "level": "intermediate", "instructions": [ "Hang still first.", "Curl your hips up, not just your legs.", "Lower without swinging." ]},
+  { "id": "treadmill", "name": "Treadmill run", "category": "Cardio", "muscles": "Heart, legs", "loadKind": "dist", "level": "beginner", "instructions": [ "Start at a pace you can talk at.", "Short, quick steps.", "Cool down for three minutes." ]},
+  { "id": "rower", "name": "Rowing machine", "category": "Cardio", "muscles": "Heart, back, legs", "loadKind": "dist", "level": "beginner", "instructions": [ "Legs, then hips, then arms.", "Reverse it on the way back.", "Aim for power, not stroke rate." ]},
+  { "id": "thruster", "name": "Dumbbell thruster", "category": "Full body", "muscles": "Legs, shoulders, heart", "loadKind": "db", "level": "intermediate", "instructions": [ "Squat with bells on your shoulders.", "Stand hard and let it carry the press.", "Breathe at the top." ]},
+  { "id": "swing", "name": "Kettlebell swing", "category": "Functional", "muscles": "Glutes, hamstrings, heart", "loadKind": "db", "level": "intermediate", "instructions": [ "Hike the bell back like a pass.", "Snap your hips; arms stay loose.", "Let it float to chest height." ]},
+  { "id": "carry", "name": "Farmer’s carry", "category": "Functional", "muscles": "Grip, core, traps", "loadKind": "db", "level": "beginner", "instructions": [ "Stand tall between the weights.", "Small, quick steps.", "Put them down before your grip fails." ]}
+ ],
+ "routines": [
+  { "code": "push", "name": "Push day", "level": "intermediate", "minutes": 48, "exercises": [ { "exercise": "bench", "sets": 4, "reps": 8 }, { "exercise": "ohp", "sets": 3, "reps": 8 }, { "exercise": "incline", "sets": 3, "reps": 10 }, { "exercise": "lateral", "sets": 3, "reps": 15 }, { "exercise": "pushdown", "sets": 3, "reps": 12 } ]},
+  { "code": "pull", "name": "Pull day", "level": "intermediate", "minutes": 50, "exercises": [ { "exercise": "deadlift", "sets": 3, "reps": 5 }, { "exercise": "row", "sets": 4, "reps": 8 }, { "exercise": "pulldown", "sets": 3, "reps": 10 }, { "exercise": "curl", "sets": 3, "reps": 12 }, { "exercise": "hammer", "sets": 2, "reps": 12 } ]},
+  { "code": "legs", "name": "Leg day", "level": "intermediate", "minutes": 55, "exercises": [ { "exercise": "squat", "sets": 4, "reps": 6 }, { "exercise": "rdl", "sets": 3, "reps": 8 }, { "exercise": "legpress", "sets": 3, "reps": 12 }, { "exercise": "lunge", "sets": 2, "reps": 12 }, { "exercise": "legraise", "sets": 3, "reps": 10 } ]},
+  { "code": "first", "name": "First four weeks", "level": "beginner", "minutes": 35, "exercises": [ { "exercise": "legpress", "sets": 3, "reps": 10 }, { "exercise": "incline", "sets": 3, "reps": 10 }, { "exercise": "pulldown", "sets": 3, "reps": 10 }, { "exercise": "lateral", "sets": 2, "reps": 12 }, { "exercise": "plank", "sets": 3, "reps": 30 } ]},
+  { "code": "home", "name": "Two dumbbells, no gym", "level": "beginner", "minutes": 28, "exercises": [ { "exercise": "thruster", "sets": 3, "reps": 10 }, { "exercise": "pushup", "sets": 3, "reps": 12 }, { "exercise": "lunge", "sets": 3, "reps": 12 }, { "exercise": "curl", "sets": 2, "reps": 12 }, { "exercise": "plank", "sets": 3, "reps": 40 } ]},
+  { "code": "heavy", "name": "Heavy fives", "level": "advanced", "minutes": 70, "exercises": [ { "exercise": "squat", "sets": 5, "reps": 5 }, { "exercise": "bench", "sets": 5, "reps": 5 }, { "exercise": "deadlift", "sets": 1, "reps": 5 }, { "exercise": "pullup", "sets": 3, "reps": 6 } ]},
+  { "code": "engine", "name": "Engine builder", "level": "intermediate", "minutes": 32, "exercises": [ { "exercise": "rower", "sets": 1, "reps": 720 }, { "exercise": "swing", "sets": 4, "reps": 15 }, { "exercise": "carry", "sets": 3, "reps": 40 }, { "exercise": "treadmill", "sets": 1, "reps": 600 } ]}
+ ],
+ "foods": [
+  { "ref": "2705968", "name": "Chicken breast, grilled, no skin", "kcal": 176, "protein": 29.62, "carbs": 0, "fat": 5.45, "fibre": 0, "serving": "1 medium breast", "grams": 120},
+  { "ref": "2706039", "name": "Chicken thigh, grilled, with skin", "kcal": 243, "protein": 22.61, "carbs": 0, "fat": 16.29, "fibre": 0, "serving": "1 cup, diced", "grams": 135},
+  { "ref": "2708408", "name": "White rice, cooked, no fat added", "kcal": 129, "protein": 2.67, "carbs": 27.99, "fat": 0.28, "fibre": 0.4, "serving": "1 cup", "grams": 158},
+  { "ref": "2708414", "name": "Brown rice, cooked, no fat added", "kcal": 123, "protein": 2.43, "carbs": 25.76, "fat": 1.11, "fibre": 1, "serving": "1 cup", "grams": 195},
+  { "ref": "2707154", "name": "Egg, boiled or poached", "kcal": 143, "protein": 12.4, "carbs": 0.96, "fat": 9.96, "fibre": 0, "serving": "1 egg", "grams": 50},
+  { "ref": "2707159", "name": "Egg, fried in butter", "kcal": 182, "protein": 11.61, "carbs": 0.9, "fat": 14.64, "fibre": 0, "serving": "1 egg", "grams": 55},
+  { "ref": "2707713", "name": "Roti (chapati)", "kcal": 299, "protein": 7.85, "carbs": 46.13, "fat": 9.2, "fibre": 9.7, "serving": "1 medium, 7 inch", "grams": 40},
+  { "ref": "2707613", "name": "Naan", "kcal": 311, "protein": 11.09, "carbs": 50.23, "fat": 7.28, "fibre": 5.2, "serving": "1 naan, 10 inch", "grams": 177},
+  { "ref": "2707715", "name": "Paratha", "kcal": 326, "protein": 6.36, "carbs": 45.35, "fat": 13.2, "fibre": 9.6, "serving": "1 paratha", "grams": 70},
+  { "ref": "2707714", "name": "Puri", "kcal": 409, "protein": 6.84, "carbs": 39.23, "fat": 24.94, "fibre": 3.5, "serving": "1 puri", "grams": 36},
+  { "ref": "2706538", "name": "Chicken biryani", "kcal": 104, "protein": 7.15, "carbs": 13.55, "fat": 2.38, "fibre": 1.1, "serving": "1 cup", "grams": 196},
+  { "ref": "2708985", "name": "Vegetable biryani", "kcal": 109, "protein": 1.93, "carbs": 17.91, "fat": 3.2, "fibre": 1.2, "serving": "1 cup", "grams": 172},
+  { "ref": "2706490", "name": "Meat biryani", "kcal": 145, "protein": 8.5, "carbs": 12.19, "fat": 6.79, "fibre": 1, "serving": "1 cup", "grams": 196},
+  { "ref": "2708730", "name": "Samosa", "kcal": 310, "protein": 5.14, "carbs": 33.16, "fat": 17.47, "fibre": 1.8, "serving": "1 large", "grams": 100},
+  { "ref": "2707425", "name": "Lentils (daal), cooked, no fat added", "kcal": 115, "protein": 8.97, "carbs": 20.01, "fat": 0.38, "fibre": 7.9, "serving": "1 cup", "grams": 180},
+  { "ref": "2707424", "name": "Lentils (daal), cooked with fat", "kcal": 166, "protein": 8.38, "carbs": 18.71, "fat": 6.86, "fibre": 7.3, "serving": "1 cup", "grams": 185},
+  { "ref": "2707416", "name": "Chickpeas, cooked, no fat added", "kcal": 163, "protein": 8.81, "carbs": 27.26, "fat": 2.58, "fibre": 7.6, "serving": "1 cup", "grams": 180},
+  { "ref": "2707415", "name": "Chickpeas, cooked with fat", "kcal": 211, "protein": 8.23, "carbs": 25.48, "fat": 8.91, "fibre": 7.1, "serving": "1 cup", "grams": 185}
+ ]
+}

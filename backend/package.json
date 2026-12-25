@@ -1,0 +1,40 @@
+{
+  "name": "@fitverse/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "start": "node src/server.ts",
+    "migrate": "node src/cli.ts migrate",
+    "seed:reference": "node src/cli.ts seed-reference",
+    "seed:sample": "node src/cli.ts seed-sample",
+    "create-admin": "node src/cli.ts create-admin",
+    "jobs": "node src/cli.ts jobs",
+    "typecheck": "tsc --noEmit",
+    "pretest": "node test/prepare.ts",
+    "test": "node --test --test-concurrency=3 \"test/*.test.ts\"",
+    "test:pg": "node --env-file=test/pg.env --test --test-concurrency=3 \"test/*.test.ts\"",
+    "test:race": "node test/race.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-postgis": "^0.3.4",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/jwt": "^10.2.10",
+    "@fastify/rate-limit": "^11.3.1",
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  }
+}
