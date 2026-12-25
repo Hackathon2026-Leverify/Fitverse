@@ -1,0 +1,12 @@
+# Netlify publishes the interactive prototype. It is plain files, so there is nothing to build.
+# The backend is not deployed here: it needs a Node server and PostgreSQL with PostGIS.
+[build]
+  publish = "prototype"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
