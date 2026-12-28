@@ -8,6 +8,7 @@ import { checkPassword, hashPassword, hashToken, newToken } from '../lib/securit
 import { getSetting } from '../lib/settings.ts';
 import { levelFor } from '../domain/points.ts';
 import { localTime } from '../lib/time.ts';
+import { consented } from './profile.ts';
 
 const email = z.string().trim().toLowerCase().max(254).pipe(z.email());
 const password = z.string().min(10).max(128);
@@ -127,6 +128,7 @@ export function accountRoutes(api: Router, ctx: Ctx, app: FastifyInstance) {
       wantsTrainer: z.boolean().default(false), wantsMultiGym: z.boolean().default(false), home: point.nullable().default(null),
     }),
     async run({ body: b, user }) {
+      if (b.heightCm != null && !await consented(db, user.id, 'body')) throw invalid('consent_required', 'Agree to store your body numbers first, or leave them out.', { kind: 'body' });
       await requireCodes(db, 'equipment_types', b.equipment); await requireCodes(db, 'facility_types', b.facilities);
       await db.run(`insert into user_preferences (user_id, goal, level, height_cm, budget_minor, max_distance_m, preferred_hour, days_per_week, vibe, tier, access, equipment, facilities, wants_trainer, wants_multi_gym, home, updated_at)
         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, case when $16::float8 is null then null else ST_SetSRID(ST_MakePoint($16::float8, $17::float8), 4326)::geography end, $18)

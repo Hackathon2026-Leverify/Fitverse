@@ -72,29 +72,6 @@ export const HIST = {
 };
 export const VOL = [8.2, 9.1, 7.4, 10.3, 11, 9.8, 12.2, 11.6, 13.1, 12.8, 14.4, 9.6]; // tonnes per week
 
-// USDA FoodData Central, FNDDS survey foods, values per 100 g: [fdcId, name, kcal, protein, carb, fat, fibre, [serving, grams], healthier swap id, why]
-export const FOODS = [
-  [2705968, 'Chicken breast, grilled, no skin', 176, 29.62, 0, 5.45, 0, ['1 medium breast', 120]],
-  [2706039, 'Chicken thigh, grilled, with skin', 243, 22.61, 0, 16.29, 0, ['1 cup, diced', 135], 2705968],
-  [2708408, 'White rice, cooked, no fat added', 129, 2.67, 27.99, .28, .4, ['1 cup', 158], 2707425],
-  [2708414, 'Brown rice, cooked, no fat added', 123, 2.43, 25.76, 1.11, 1, ['1 cup', 195], 2707425],
-  [2707154, 'Egg, boiled or poached', 143, 12.4, .96, 9.96, 0, ['1 egg', 50]],
-  [2707159, 'Egg, fried in butter', 182, 11.61, .9, 14.64, 0, ['1 egg', 55], 2707154],
-  [2707713, 'Roti (chapati)', 299, 7.85, 46.13, 9.2, 9.7, ['1 medium, 7 inch', 40]],
-  [2707613, 'Naan', 311, 11.09, 50.23, 7.28, 5.2, ['1 naan, 10 inch', 177], 2707713],
-  [2707715, 'Paratha', 326, 6.36, 45.35, 13.2, 9.6, ['1 paratha', 70], 2707713],
-  [2707714, 'Puri', 409, 6.84, 39.23, 24.94, 3.5, ['1 puri', 36], 2707713],
-  [2706538, 'Chicken biryani', 104, 7.15, 13.55, 2.38, 1.1, ['1 cup', 196]],
-  [2708985, 'Vegetable biryani', 109, 1.93, 17.91, 3.2, 1.2, ['1 cup', 172], 2706538],
-  [2706490, 'Meat biryani', 145, 8.5, 12.19, 6.79, 1, ['1 cup', 196], 2706538],
-  [2708730, 'Samosa', 310, 5.14, 33.16, 17.47, 1.8, ['1 large', 100], 2707416],
-  [2707425, 'Lentils (daal), cooked, no fat added', 115, 8.97, 20.01, .38, 7.9, ['1 cup', 180]],
-  [2707424, 'Lentils (daal), cooked with fat', 166, 8.38, 18.71, 6.86, 7.3, ['1 cup', 185], 2707425],
-  [2707416, 'Chickpeas, cooked, no fat added', 163, 8.81, 27.26, 2.58, 7.6, ['1 cup', 180]],
-  [2707415, 'Chickpeas, cooked with fat', 211, 8.23, 25.48, 8.91, 7.1, ['1 cup', 185], 2707416],
-].map(([id, name, k, p, c, f, fi, s, swap]) => ({ id, name, k, p, c, f, fi, serve: s[0], g: s[1], swap }));
-export const food = id => FOODS.find(f => f.id === id);
-
 export const CREWS = { me: { name: 'Canal Crew', short: 'You' }, a: { name: 'Mall Road Runners', short: 'Runners' }, b: { name: 'Cantt Iron', short: 'Cantt' }, c: { name: 'Night Shift', short: 'Night' } };
 export const PEOPLE = [['Bilal Aftab', 9120, 31], ['Sana Mir', 8740, 44], ['Usman Dar', 7980, 12], ['Hira Javed', 7410, 27], ['Ahmed Raza', 6890, 9], ['Mahnoor Ali', 6240, 18], ['Fahad Iqbal', 5870, 6], ['Ayesha Noor', 5310, 21], ['Zain Butt', 4760, 4]];
 export const FEED = [

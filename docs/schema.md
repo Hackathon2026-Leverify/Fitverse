@@ -90,7 +90,8 @@ A payout row records that a gym was paid. The software does not move money.
 | `routines`, `routine_exercises` | Built-in plans, and ones people make |
 | `workouts`, `workout_sets` | Each carries an id made by the app, so retries after losing signal never duplicate |
 | `personal_records` | Best estimated one-rep max, reps, distance or duration |
-| `scheduled_workouts`, `body_measurements`, `progress_photos` | No API yet |
+| `body_measurements` | Weight over time, stored only with consent |
+| `scheduled_workouts`, `progress_photos` | No API yet |
 
 ## Points and territory
 
@@ -105,9 +106,23 @@ A payout row records that a gym was paid. The software does not move money.
 | `zone_ownership`, `zone_events` | Who holds it now, and what happened |
 | `leaderboard_snapshots`, `challenges`, `challenge_participants`, `badges`, `user_badges` | No API yet |
 
-## Community, nutrition, rewards, devices and Coach
+## Setup answers and nutrition
 
-All designed, all **no API yet**: `friendships`, `follows`, `blocks`, `groups`, `group_members`, `posts`, `post_reactions`, `post_comments`, `reports`, `complaints`, `notifications`, `push_tokens`, `foods`, `food_logs`, `water_logs`, `nutrition_targets`, `partners`, `promotions`, `rewards`, `redemptions`, `device_connections`, `activity_records`, `coach_conversations`, `coach_messages`.
+| Table | Holds |
+|---|---|
+| `onboarding_progress` | The step somebody reached and their unfinished answers |
+| `fitness_profiles` | Goals, experience, training and eating habits |
+| `consents` | When somebody agreed to store body numbers or food restrictions, to which notice, and when they withdrew |
+| `food_restrictions` | Allergies and food rules, stored only with consent |
+| `foods` | USDA values per 100 g, and foods people typed in. Typed foods are never verified and only their owner sees them |
+| `food_logs`, `water_logs` | What was eaten and drunk, by local day |
+| `nutrition_targets` | A target somebody set. Without one, the estimate is worked out on request |
+
+Withdrawing consent deletes the data it covered. Deleting an account deletes everything here.
+
+## Community, rewards, devices and Coach
+
+All designed, all **no API yet**: `friendships`, `follows`, `blocks`, `groups`, `group_members`, `posts`, `post_reactions`, `post_comments`, `reports`, `complaints`, `notifications`, `push_tokens`, `partners`, `promotions`, `rewards`, `redemptions`, `device_connections`, `activity_records`, `coach_conversations`, `coach_messages`.
 
 In `foods`, a nutrient the source does not give is empty, never a guess.
 

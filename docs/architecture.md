@@ -110,15 +110,16 @@ sequenceDiagram
 
 ## Screens
 
-**User app.** Five tabs: Home, Explore, Train, Game and Profile.
+**User app.** A short setup on first launch, then six tabs. Everything else opens from the grid button at the top.
 
 | Tab | Screens |
 |---|---|
-| Home | Today's plan, streak, Passport shortcut |
-| Explore | Map and list, filters, gym page, reviews, recommendations |
-| Train | Routines, live workout, summary, exercise library, records, Fuel |
-| Game | Territory map, crew, rankings, challenges |
-| Profile | Passport and plans, settings, privacy, preferences, devices, rewards, Coach |
+| Home | Today's plan, the week, streak, Passport shortcut |
+| Discover | Map and list, filters, gym page, reviews, recommendations |
+| Workout | Routines, live workout, summary, exercise library, records |
+| FUEL | Day log, food finder, insights, goals |
+| Community | Feed, challenges, groups, territory map, rankings |
+| Profile | Your plan, setup answers, Passport, privacy, devices, rewards |
 
 **Gym owner dashboard.** Today (visits and head count), Scan, Gym profile, Hours and prices, Staff, Earnings.
 
@@ -130,6 +131,13 @@ The prototype shows the user app screens. The dashboards have an API but no scre
 
 ### Gym matching
 Scores run from 0 to 99, from budget, distance, equipment, crowd at the person's usual hour, access, rating, and Passport membership. The rules are fixed and explainable, so every score comes with its reasons. A learned model can replace it once there is real usage to learn from.
+
+### Food and body data
+Food values come from USDA FoodData Central, copied by `tools/foods.mjs`. A value USDA does not give stays empty. Foods people type in are marked as unverified and are visible only to them.
+
+Targets use the Mifflin-St Jeor formula and always list their assumptions. Without body numbers, people see the general 2,000 kcal guide instead. Calories are never cut for anyone under 18 or already light for their height. Weekly patterns need three full days, and a nutrient is judged only when at least 80% of the calories came from foods that list it.
+
+Body numbers, allergies and food rules are optional. The API refuses them without consent, and withdrawing consent deletes them.
 
 ### Crowd levels
 Each reading is labelled, and the label is never hidden:
@@ -166,8 +174,8 @@ Cities are divided into hexagons about 470 m from centre to corner. A zone belon
 
 ## How it is tested
 
-- **End to end.** 40 tests send HTTP requests to the whole app on a real database, covering each journey above and the ways it should be refused. They also check that every private route refuses a visitor, and that every admin route refuses a normal user.
-- **Two drivers.** The same 40 run on the local database and through the driver production uses.
+- **End to end.** 49 tests send HTTP requests to the whole app on a real database, covering each journey above and the ways it should be refused. They also check that every private route refuses a visitor, and that every admin route refuses a normal user.
+- **Two drivers.** The same 49 run on the local database and through the driver production uses.
 - **Same-moment requests.** The local database handles one transaction at a time, so it cannot show races. A separate check on PostgreSQL 17 sends payments, scans, zone moves and finishes at the same instant.
 
 Not tested yet: PostGIS on a full PostgreSQL server, heavy load, and any real payment provider.

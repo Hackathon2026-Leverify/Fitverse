@@ -11,8 +11,10 @@ import { accountRoutes } from './modules/account.ts';
 import { adminRoutes } from './modules/admin.ts';
 import { gameRoutes } from './modules/game.ts';
 import { gymRoutes } from './modules/gyms.ts';
+import { nutritionRoutes } from './modules/nutrition.ts';
 import { ownerRoutes } from './modules/owner.ts';
 import { passportRoutes } from './modules/passport.ts';
+import { profileRoutes } from './modules/profile.ts';
 import { trainingRoutes } from './modules/training.ts';
 import { SandboxPayments, type PaymentProvider } from './providers/payments.ts';
 
@@ -42,7 +44,7 @@ export async function buildApp({ db, config, now = () => new Date(), payments = 
 
   const docs: any[] = [], api = router(app, ctx, docs);
   app.get('/health', async () => { await db.one('select 1'); return { ok: true }; });
-  accountRoutes(api, ctx, app); gymRoutes(api, ctx); passportRoutes(api, ctx, app); trainingRoutes(api, ctx); gameRoutes(api, ctx); ownerRoutes(api, ctx); adminRoutes(api, ctx);
+  accountRoutes(api, ctx, app); gymRoutes(api, ctx); passportRoutes(api, ctx, app); trainingRoutes(api, ctx); profileRoutes(api, ctx); nutritionRoutes(api, ctx); gameRoutes(api, ctx); ownerRoutes(api, ctx); adminRoutes(api, ctx);
   app.get('/openapi.json', async () => openApi(docs));
   await app.ready();
   return { app, ctx, docs };

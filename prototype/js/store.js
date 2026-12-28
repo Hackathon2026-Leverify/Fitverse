@@ -1,24 +1,48 @@
 // State and domain rules. Nothing in this file touches the page.
-import { GYMS, PLANS, FOODS, food, HIST, exo, EQUIP, ROUTINES } from './data.js';
+import { GYMS, PLANS, HIST, exo, EQUIP, FACIL, ROUTINES } from './data.js';
+import { sum, target, rollover } from './nutri.js';
 import { hexXY, xyHex, DIRS, places } from './map.js';
 import { dkey, day, hour } from './ui.js';
 
 const KEY = 'fitverse.proto.1';
+// Six earlier days for the sample athlete, so trends have something to read. [breakfast, lunch, dinner, snacks] of [USDA id, servings].
+const WEEK = [
+  [[[2707715, 1], [2707159, 1], [2710506, 1]], [[2706538, 1.5]], [[2706437, 1], [2707713, 2]], [[2710541, 1], [2709224, 1]]],
+  [[[2707154, 2], [2707713, 1], [2710506, 1]], [[2707424, 1], [2708408, 1]], [[2705968, 1.5], [2707713, 2]], [[2705418, .5]]],
+  [[[2707715, 1], [2710506, 1]], [[2706890, 1], [2709461, 1], [2710541, 1]], [[2706388, 1], [2707613, .5]], [[2707909, 1]]],
+  [[[2708389, 1], [2709224, 1]], [[2706538, 1.5]], [[2705968, 1], [2708408, 1]], [[2707486, 1]]],
+  [[[2707159, 2], [2707598, 2], [2710506, 1]], [[2707415, 1], [2707713, 2]], [[2706490, 1.5]], [[2708730, 1], [2710541, 1]]],
+  [[[2707154, 2], [2707715, 1], [2710506, 1]], [[2706437, 1], [2708408, 1]], [[2705968, 1.5], [2707713, 2], [2709719, 1]], [[2709215, 1]]],
+];
+const sampleWeek = () => Object.fromEntries(WEEK.map((m, i) => [dkey(day(i - 6)), { w: 3 + i % 3, f: m.flatMap((l, k) => l.map(([id, q]) => ({ meal: ['Breakfast', 'Lunch', 'Dinner', 'Snacks'][k], id, q }))) }]));
 const ago = n => day(-n).toISOString();
 const fresh = () => ({
-  user: { name: 'Zara Malik', city: 'Lahore', sex: 'f', age: 27, kg: 63.4, cm: 167, goal: 'Strength training', level: 'Intermediate', budget: 9000, km: 5, time: 'Evening', days: 4, vibe: 'Quiet', tier: 'Either', env: 'Mixed', equip: [0, 1, 2], pt: false, multi: true },
+  user: { name: 'Zara Malik', city: 'Lahore', country: 'PK', sex: 'f', age: 27, kg: 63.4, cm: 167, goals: ['Get stronger'], level: 'Intermediate', now: 'Gym', where: 'Gym', mins: 60, style: ['Weights'], diet: 'Everything', allergies: [], restrict: [], meals: 3, habits: ['Eat out often'], ngoal: 'Hit my protein', facil: [], assumed: [], budget: 9000, km: 5, time: 'Evening', days: 4, vibe: 'Quiet', tier: 'Either', env: 'Mixed', equip: [0, 1, 2], pt: false, multi: true },
   x: 97, y: 0, points: 2340, charge: 150, xp: 3480, streak: 23, lastTrain: dkey(day(-1)), week: [52, 34, 47, 61, 28, 38, 44].map((m, i) => { const t = (new Date().getDay() + 6) % 7; return i < t && (i === t - 1 || i !== 1) ? m : 0; }),
   weights: [[ago(56), 65.2], [ago(42), 64.8], [ago(28), 64.4], [ago(14), 63.9], [ago(3), 63.4]],
   saved: ['still-movement'], pass: { plan: 'premium', used: 7, renews: day(12).toISOString(), auto: true, log: [['iron-hall', ago(1)], ['canal-strength', ago(3)], ['iron-hall', ago(6)], ['still-movement', ago(9)], ['the-cage', ago(12)], ['iron-hall', ago(14)], ['canal-strength', ago(17)]], pay: [[ago(18), 8900, 'Premium, monthly'], [ago(48), 8900, 'Premium, monthly']] },
   session: null, done: [], routines: [], prs: { bench: 76, squat: 105, deadlift: 126, ohp: 47.5, row: 69.7 },
-  food: [{ meal: 'Breakfast', id: 2707154, q: 2 }, { meal: 'Breakfast', id: 2707715, q: 1 }, { meal: 'Lunch', id: 2706538, q: 1.5 }], water: 4, target: null,
+  food: [{ meal: 'Breakfast', id: 2707154, q: 2 }, { meal: 'Breakfast', id: 2707715, q: 1 }, { meal: 'Lunch', id: 2706538, q: 1.5 }], water: 4, target: null, foodDay: dkey(), waterGoal: null, myfoods: [], hist: sampleWeek(),
+  ob: { done: false, at: 0 }, draft: null, own: false, consent: { body: ago(60), food: ago(60) },
   zones: {}, took: 0, takenAt: {}, join: ['c1', 'c2'], reps: {}, notes: {}, posts: [], blocked: [], groups: ['Canal Crew'], books: [], redeemed: [], reviews: {},
   privacy: { profile: true, workouts: true, zones: false }, asks: [], follow: ['Sana Mir', 'Hira Javed'],
 });
 export let S = fresh();
-try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.user) S = { ...S, ...o, user: { ...S.user, ...o.user } }; } catch { }
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.user) { S = { ...S, ...o, user: { ...S.user, ...o.user } }; if (o.user.goal && !o.user.goals) S.user.goals = [{ 'Weight loss': 'Lose weight', 'Muscle building': 'Build muscle', Bodybuilding: 'Build muscle', 'Strength training': 'Get stronger', 'Athletic performance': 'Build endurance' }[o.user.goal] || 'Improve fitness']; if (!o.hist) S.foodDay = dkey(); } } catch { }
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } };
 export const reset = () => { S = fresh(); save(); };
+rollover();
+
+/* a new person: an empty record of their own. Only the crew, its land and the trial pass stay as samples. */
+export const blank = () => ({ name: '', country: '', city: '', sex: null, age: null, kg: null, cm: null, goals: [], level: null, now: null, days: null, mins: null, time: null, where: null, style: [], diet: null, allergies: [], restrict: [], meals: null, habits: [], ngoal: null, km: null, budget: null, tier: null, vibe: null, env: null, facil: [], equip: [], pt: false, multi: true });
+const ASSUME = { name: ['Athlete'], level: ['Beginner', 'beginner level'], now: ['Starting'], days: [3, '3 training days a week'], mins: [45, '45 minutes a session'], time: ['Evening', 'evening training'], where: ['Gym', 'training in a gym'], diet: ['Everything', 'no diet limits'], meals: [3, '3 meals a day'], ngoal: ['Balanced eating'], km: [5, 'gyms within 5 km'], budget: [9000, 'a Rs 9,000 gym budget'], tier: ['Either'], vibe: ['Any'], env: ['Mixed', 'mixed gyms'] };
+export function join() {
+  const u = { ...blank(), ...S.draft }, was = S.own; u.assumed = []; if (!u.goals.length) { u.goals = ['Improve fitness']; u.assumed.push('general fitness as your goal'); }
+  for (const k in ASSUME) if (u[k] == null || u[k] === '') { u[k] = ASSUME[k][0]; if (ASSUME[k][1]) u.assumed.push(ASSUME[k][1]); }
+  const consent = S.consent; if (!was) { S = { ...fresh(), own: true, points: 0, charge: 100, xp: 0, streak: 0, lastTrain: null, week: [0, 0, 0, 0, 0, 0, 0], weights: [], saved: [], prs: {}, food: [], water: 0, hist: {}, join: [], follow: [], pass: { plan: 'premium', used: 0, renews: day(30).toISOString(), auto: false, log: [], pay: [] } }; if (u.kg) S.weights = [[new Date().toISOString(), u.kg]]; }
+  else if (u.kg && u.kg !== S.user.kg) S.weights.push([new Date().toISOString(), u.kg]);
+  S.user = u; S.consent = consent; S.today = null; S.draft = null; S.ob = { done: true, at: 0 }; save();
+}
 
 /* gyms */
 // Between midnight and 7 am nearly every sample gym is shut, so the prototype shows 6 pm instead.
@@ -39,7 +63,8 @@ export function match(g) {
   const u = S.user, yes = [], no = []; let t = 0; const d = km(g), h = slotH(), c = crowdAt(g, h);
   if (g.price <= u.budget) { t += 25; yes.push([25, `Rs ${(u.budget - g.price).toLocaleString('en')} under your budget`]); } else { const over = g.price / u.budget - 1; t += Math.max(0, 25 - over * 60); no.push(`Rs ${(g.price - u.budget).toLocaleString('en')} over your budget`); }
   if (d <= u.km) { t += 20 - 8 * d / u.km; yes.push([20 - 8 * d / u.km, `${d.toFixed(1)} km away`]); } else { t += Math.max(0, 12 - (d - u.km) * 3); no.push(`${d.toFixed(1)} km away, past your ${u.km} km limit`); }
-  const has = u.equip.filter(e => g.equip.includes(e)); if (u.equip.length) { t += 18 * has.length / u.equip.length; has.length === u.equip.length ? yes.push([18, `has ${has.map(e => EQUIP[e].toLowerCase()).join(', ')}`]) : no.push(`no ${u.equip.filter(e => !g.equip.includes(e)).map(e => EQUIP[e].toLowerCase()).join(' or ')}`); } else t += 12;
+  const has = u.equip.filter(e => g.equip.includes(e)); if (u.equip.length) { t += (u.facil.length ? 12 : 18) * has.length / u.equip.length; has.length === u.equip.length ? yes.push([18, `has ${has.map(e => EQUIP[e].toLowerCase()).join(', ')}`]) : no.push(`no ${u.equip.filter(e => !g.equip.includes(e)).map(e => EQUIP[e].toLowerCase()).join(' or ')}`);  } else t += 12;
+  if (u.facil.length) { const f = u.facil.filter(e => g.facil.includes(e)); t += 6 * f.length / u.facil.length; f.length === u.facil.length ? yes.push([11, `has ${f.map(e => FACIL[e] === 'AC' ? 'AC' : FACIL[e].toLowerCase()).join(', ')}`]) : no.push(`no ${u.facil.filter(e => !g.facil.includes(e)).map(e => FACIL[e] === 'AC' ? 'AC' : FACIL[e].toLowerCase()).join(' or ')}`); }
   if (c != null) { const fit = u.vibe === 'Quiet' ? 1 - c / 100 : u.vibe === 'Energetic' ? c / 100 : .8; t += 15 * fit; if (fit > .5 && u.vibe !== 'Any') yes.push([15 * fit, u.vibe === 'Quiet' ? `usually ${c}% full at ${hour(h)}` : `lively at ${hour(h)}`]); else if (u.vibe === 'Quiet') no.push(`usually ${c}% full at ${hour(h)}`); } else if (g.src === 'none') { t += 6; no.push('no crowd data'); }
   const who = access(g, h), sexOK = !who ? false : who === 'mixed' || (who === 'women') === (u.sex === 'f') || u.sex === 'x';
   if (sexOK) { t += 8; if (u.env === 'Women only' && who === 'women') { t += 5; yes.push([16, 'women-only when you train']); } else if (u.env === 'Mixed' && who === 'mixed') t += 5; } else no.push(who ? `${who}-only when you like to train` : `closed at ${hour(h)}`);
@@ -78,6 +103,12 @@ export const level = () => { const n = Math.floor(S.xp / 400) + 1; return { n, i
 
 /* workout */
 export const e1rm = (w, r) => r <= 1 ? w : w * (1 + r / 30); // Epley
+export const startW = e => ({ bar: 20, db: S.user.level === 'Advanced' ? 12 : 5, stack: 15, dist: 1 })[e.load] || 0; // empty bar, light bells: a safe place to begin
+// For a real person, never prescribe the sample athlete's weights, and fit the session to the time they have.
+export function tune(r) {
+  if (!S.own || r.mine || r.id === 'coach' || !r.ex) return r; const per = r.mins / r.ex.length, n = Math.max(2, Math.min(r.ex.length, Math.floor(S.user.mins / per + .15)));
+  return { ...r, mins: Math.round(n * per), ex: r.ex.slice(0, n).map(([id, s, reps, w]) => { const e = exo(id); return [id, s, reps, !w ? 0 : e.load === 'dist' ? w : S.prs[id] ? Math.max(startW(e), Math.round(S.prs[id] * .7 / 2.5) * 2.5) : startW(e)]; }) };
+}
 export function start(routine) { S.session = { name: routine.name, id: routine.id, t0: Date.now(), i: 0, note: '', list: routine.ex.map(([id, n, r, w]) => ({ id, n, r, w, sets: [] })) }; save(); }
 export const cur = () => S.session?.list[S.session.i];
 export function logSet() {
@@ -93,19 +124,16 @@ export function finish() {
   const r = { name: s.name, id: s.id, when: new Date().toISOString(), sets, vol, mins, parts, total, got, pr: s.pr || [], first, list: s.list, note: s.note }; S.done.unshift(r); S.session = null; save(); return r;
 }
 
-/* nutrition: Mifflin-St Jeor, an estimate */
-export function target() {
-  if (S.target) return S.target; const u = S.user, b = 10 * u.kg + 6.25 * u.cm - 5 * u.age + (u.sex === 'm' ? 5 : u.sex === 'f' ? -161 : -78);
-  let k = b * (1.3 + u.days * .05); if (u.goal === 'Weight loss') k *= .85; if (/Muscle|Body/.test(u.goal)) k *= 1.1; k = Math.round(k / 10) * 10; const p = Math.round(u.kg * 1.7), f = Math.round(k * .28 / 9); return { k, p, f, c: Math.round((k - p * 4 - f * 9) / 4) };
-}
-export const eaten = (l = S.food) => l.reduce((a, x) => { const f = food(x.id), m = f.g * x.q / 100; return { k: a.k + f.k * m, p: a.p + f.p * m, c: a.c + f.c * m, f: a.f + f.f * m }; }, { k: 0, p: 0, c: 0, f: 0 });
+/* nutrition lives in nutri.js */
+export const eaten = (l = S.food) => sum(l);
+export { target };
 
 /* territory */
 const base = {}; let built;
 const seeds = { me: [[97, 0, 330]], a: [[-420, -1050, 760], [300, -1500, 420]], b: [[1080, 620, 640], [1450, -150, 380]], c: [[-1080, 1000, 720], [-300, 1650, 420]] };
 export function zones() {
   if (!built) { built = true; for (let r = -14; r <= 14; r++) for (let q = -22; q <= 22; q++) { const [x, y] = hexXY(q, r); if (Math.abs(x) > 2750 || Math.abs(y) > 2400) continue; let own = null, best = 1; for (const k in seeds) for (const [a, b, c] of seeds[k]) { const v = Math.hypot(x - a, y - b) / c + ((q * 31 + r * 17) % 7) * .025; if (v < best) { best = v; own = k; } } base[q + ',' + r] = { own, s: own ? 1 + Math.abs(q * 7 + r * 13) % 4 : 0 }; } }
-  return new Proxy(base, { get: (t, k) => S.zones[k] ?? t[k] });
+  return new Proxy(base, { get: (t, k) => S.zones[k] ?? (S.own && t[k]?.own === 'me' ? { own: null, s: 0 } : t[k]) }); // the sample athlete's zones are not yours
 }
 export const keys = () => { zones(); return Object.keys(base); };
 export const mine = () => keys().filter(k => zones()[k].own === 'me');
@@ -117,7 +145,7 @@ export function siege() { // one of your border zones is always under pressure u
 export function zoneName(k) { const [q, r] = k.split(',').map(Number), [x, y] = hexXY(q, r); let b, d = 1e9; for (const p of places()) { const e = Math.hypot(p[1] - x, p[2] - y) * (p[3] === 'suburb' ? 1 : 1.8); if (e < d) { d = e; b = p[0]; } } return b ? (d < 130 ? b : `${b} ${['east', 'south', 'west', 'north'][Math.round((Math.atan2(y - places().find(p => p[0] === b)[2], x - places().find(p => p[0] === b)[1]) / Math.PI * 2 + 4)) % 4]}`) : 'Zone ' + k; }
 export const COST = { claim: 40, hit: 30, hold: 20 }, CLAIMS = 8;
 export function zoneMove(k) {
-  const z = zones()[k], near = nbrs(k).some(n => zones()[n].own === 'me') || GYMS.some(g => xyHex(g.x, g.y).join() === k && S.pass.log.some(l => l[0] === g.id)), today = S.claimDay === dkey() ? S.claims : 0;
+  const z = zones()[k], near = !z.own && !mine().length || nbrs(k).some(n => zones()[n].own === 'me') || GYMS.some(g => xyHex(g.x, g.y).join() === k && S.pass.log.some(l => l[0] === g.id)), today = S.claimDay === dkey() ? S.claims : 0;
   if (z.own === 'me') return z.s >= 5 ? { do: null, why: 'Fully defended. Nothing to add here.' } : { do: 'hold', cost: COST.hold, label: 'Reinforce' };
   if (!near) return { do: null, why: 'Out of reach. Capture a zone that touches yours, or check in at a gym inside this one.' };
   if (today >= CLAIMS) return { do: null, why: `You’ve made ${CLAIMS} moves today. The limit resets at midnight.` };
@@ -129,5 +157,12 @@ export function act(k) {
   if (m.do === 'hold') z.s++; else if (m.do === 'claim' || z.s <= 1) { z.own = 'me'; z.s = 1; won = true; S.took++; S.takenAt[k] = Date.now(); } else z.s--;
   S.zones[k] = z; let saved = false; if (S.siege?.k === k && z.own === 'me' && z.s >= 4) { S.siege = null; saved = true; } save(); return { ...m, won, was, saved, s: z.s };
 }
-export const todayRoutine = () => [...ROUTINES, ...S.routines].find(r => r.id === (S.today || 'push')) || ROUTINES[0];
-export { FOODS, HIST };
+export const routineOf = id => { const r = [...S.routines, S.coachPlan, ...ROUTINES].filter(Boolean).find(r => r.id === id); return r && tune(r); };
+/* the training week: which routines, how often, and why */
+export function program(u = S.user) {
+  const g = x => u.goals.includes(x), beg = /eginner/.test(u.level), home = u.where === 'Home', cap = u.level === 'Complete beginner' ? 3 : u.level === 'Beginner' ? 4 : 6, days = Math.min(u.days, cap);
+  const cardio = g('Build endurance') || u.style.includes('Cardio') || u.style.includes('Intervals'), r = home ? ['home'] : beg ? (u.where === 'Both' ? ['first', 'home'] : ['first']) : cardio && !g('Build muscle') ? ['engine', 'legs', 'engine', 'push'] : u.level === 'Advanced' && g('Get stronger') ? ['heavy', 'pull', 'push', 'legs'] : cardio ? ['push', 'engine', 'pull', 'legs'] : ['push', 'pull', 'legs'];
+  const slots = { 1: [2], 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 4, 5], 6: [0, 1, 2, 3, 4, 5] }[days]; return { days, cut: days < u.days, r, week: Array.from({ length: 7 }, (_, i) => { const k = slots.indexOf(i); return k < 0 ? null : r[k % r.length]; }) };
+}
+export const todayRoutine = () => { const r = S.today && routineOf(S.today); if (r) return r; if (!S.own) return ROUTINES[0]; const p = program(); return routineOf(p.r[S.done.length % p.r.length]); };
+export { HIST };

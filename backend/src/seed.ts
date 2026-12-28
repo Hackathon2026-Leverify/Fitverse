@@ -17,7 +17,9 @@ export const seedReference = (db: Db) => db.tx(async t => {
     await t.run('delete from routine_exercises where routine_id = $1', [row.id]);
     for (const [i, x] of r.exercises.entries()) await t.run('insert into routine_exercises (routine_id, position, exercise_id, sets, reps) values ($1, $2, $3, $4, $5)', [row.id, i, x.exercise, x.sets, x.reps]);
   }
-  for (const f of d.foods) await t.run(`insert into foods (name, source, source_ref, kcal, protein_g, carbs_g, fat_g, fibre_g, serving_name, serving_g, verified) values ($1, 'usda_fndds', $2, $3, $4, $5, $6, $7, $8, $9, true) on conflict (source, source_ref) do nothing`, [f.name, f.ref, f.kcal, f.protein, f.carbs, f.fat, f.fibre, f.serving, f.grams]);
+  const foodCols = { name: 'name', ref: 'source_ref', kcal: 'kcal', protein: 'protein_g', carbs: 'carbs_g', fat: 'fat_g', fibre: 'fibre_g', serving: 'serving_name', grams: 'serving_g', sugar: 'sugar_g', satFat: 'sat_fat_g', sodiumMg: 'sodium_mg', calciumMg: 'calcium_mg', ironMg: 'iron_mg', magnesiumMg: 'magnesium_mg', potassiumMg: 'potassium_mg', vitaminCMg: 'vitamin_c_mg', vitaminAUg: 'vitamin_a_ug', folateUg: 'folate_ug', b12Ug: 'b12_ug', group: 'food_group', kind: 'kind', search: 'search_words' };
+  const cols = Object.values(foodCols);
+  for (const f of d.foods) await t.run(`insert into foods (source, verified, allergens, ${cols.join(', ')}) values ('usda_fndds', true, $1, ${cols.map((_, i) => '$' + (i + 2)).join(', ')}) on conflict (source, source_ref) do update set allergens = excluded.allergens, ${cols.map(c => `${c} = excluded.${c}`).join(', ')}`, [(f.allergens ?? '').split(',').filter(Boolean), ...Object.keys(foodCols).map(k => f[k] ?? (k === 'search' ? '' : null))]);
 });
 
 /** Invented gyms and prices for development. Every row is marked is_sample. */

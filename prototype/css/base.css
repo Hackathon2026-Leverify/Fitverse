@@ -74,11 +74,17 @@ input,select,textarea{font-size:16px}
 .coachbtn span{margin-left:7px}
 @keyframes talk{50%{transform:skewX(var(--slant)) scaleY(.5)}}
 #view{min-height:100%;padding:calc(var(--top) + var(--sat)) 0 calc(var(--nav) + var(--sab) + 36px)}
-#nav{position:fixed;inset:auto 0 0;z-index:20;display:flex;justify-content:space-between;align-items:stretch;height:calc(var(--nav) + var(--sab));padding:0 14px var(--sab);background:var(--black);border-top:1px solid var(--line)}
-#nav a{position:relative;display:flex;align-items:center;padding:0 6px;text-decoration:none;color:var(--dim);font-size:17px;font-stretch:70%;font-weight:600;transition:font-stretch .35s var(--ease),color .2s}
-#nav a::before{content:"";position:absolute;top:-1px;left:6px;right:6px;height:5px;background:var(--green);transform:skewX(-40deg) scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-#nav a[aria-current]{font-stretch:122%;font-weight:900;color:var(--white);letter-spacing:-.03em}
+#nav{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);height:calc(var(--nav) + var(--sab));padding:0 4px var(--sab);background:var(--black);border-top:1px solid var(--line)}
+#nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--dim);transition:color .2s}
+#nav .ic{display:grid;place-items:center;width:42px;height:26px}#nav svg{width:23px;height:23px;fill:currentColor}
+#nav .tl2{font-size:13px;line-height:1;font-stretch:78%;font-weight:600;white-space:nowrap;transition:font-stretch .3s var(--ease)}
+#nav a::before{content:"";position:absolute;top:-1px;left:10px;right:10px;height:4px;background:var(--green);transform:skewX(-40deg) scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+#nav a[aria-current]{color:var(--white)}#nav a[aria-current] .tl2{font-weight:850;font-stretch:88%}#nav a[aria-current] svg{fill:var(--green)}
 #nav a[aria-current]::before{transform:skewX(-40deg)}
+/* FUEL keeps its own mark: green at rest, a solid plate when open */
+#nav .t-fuel .tl2{color:var(--white);font-weight:800}#nav .t-fuel svg{fill:var(--green)}
+#nav .t-fuel[aria-current] .ic{background:var(--green);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}#nav .t-fuel[aria-current] svg{fill:var(--black)}#nav .t-fuel[aria-current] .tl2{color:var(--green)}
+.allbtn{display:grid;grid-template-columns:repeat(3,5px);gap:5px 4px;place-content:center;width:44px;height:44px}.allbtn i{width:5px;height:9px;background:var(--white);transform:skewX(var(--slant))}
 .pad{padding-inline:var(--gut)}
 .sec{padding:34px var(--gut) 0}
 .sech{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px}
@@ -124,9 +130,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:34px;border:0;border-radiu
 @media(min-width:1000px){
   :root{--gut:40px;--nav:0px;--rail:220px}
   #top{left:var(--rail)}
-  #nav{inset:0 auto 0 0;width:var(--rail);height:auto;flex-direction:column;justify-content:center;gap:6px;border-top:0;border-right:1px solid var(--line);padding:0 0 0 26px}
-  #nav a{font-size:30px;min-height:56px;padding:0}
-  #nav a::before{left:-26px;right:auto;top:14px;bottom:14px;width:8px;height:auto;transform:skewX(var(--slant)) scaleY(0)}
+  #nav{inset:0 auto 0 0;width:var(--rail);height:auto;display:flex;flex-direction:column;justify-content:center;gap:4px;border-top:0;border-right:1px solid var(--line);padding:0 0 0 22px}
+  #nav a{flex-direction:row;justify-content:flex-start;gap:14px;min-height:56px}#nav .ic{width:40px;height:34px}#nav svg{width:26px;height:26px}#nav .tl2{font-size:22px}
+  #nav a::before{left:-22px;right:auto;top:14px;bottom:14px;width:8px;height:auto;transform:skewX(var(--slant)) scaleY(0)}
   #nav a[aria-current]::before{transform:skewX(var(--slant))}
   #view{margin-left:var(--rail)}
   #toast{left:calc(var(--rail) + 40px)}

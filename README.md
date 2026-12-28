@@ -1,6 +1,6 @@
 # FITVERSE
 
-A fitness platform that starts in Pakistan and is built to expand: gym discovery, a multi-gym pass, workout tracking and a territory game.
+A fitness platform that starts in Pakistan and is built to expand: gym discovery, a multi-gym pass, workout tracking, nutrition and a territory game.
 
 | Folder | Holds |
 |---|---|
